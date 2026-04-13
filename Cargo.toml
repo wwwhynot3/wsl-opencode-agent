@@ -1,0 +1,17 @@
+[package]
+name = "wsl_opencode_agent"
+version = "0.1.0"
+edition = "2024"
+description = "A lightweight Windows service that launches opencode inside WSL2."
+license = "MIT"
+readme = "README.md"
+
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.7"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+panic = "abort"
+strip = "symbols"
